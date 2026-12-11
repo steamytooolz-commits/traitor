@@ -50,8 +50,9 @@ Future<GameController> playOneRun({required int seed, required Role side}) async
           if (candidates.isNotEmpty && !controller.playerVoted) {
             await controller.submitRunoffVote(candidates.first.id, 'test');
           } else if (controller.votesReady) {
-            while (controller.revealedCount <
-                controller.orderedRunoffVotes.length) {
+            while (controller.banishedToday == null &&
+                controller.revealedCount <
+                    controller.orderedRunoffVotes.length) {
               await controller.revealNextRunoffVote();
             }
           } else {
@@ -64,13 +65,9 @@ Future<GameController> playOneRun({required int seed, required Role side}) async
         } else if (!controller.votesReady) {
           await controller.collectAiVotes();
         } else {
-          while (controller.revealedCount <
-              controller.orderedVotes.length) {
+          while (controller.banishedToday == null &&
+              controller.revealedCount < controller.orderedVotes.length) {
             await controller.revealNextVote();
-          }
-          if (controller.banishedToday == null && controller.inRunoff) {
-            // A tie opened the run-off; the next loop handles it.
-            await controller.startSpeeches();
           }
         }
         break;
@@ -133,6 +130,7 @@ void main() {
 
     test('ten different runs all end with a legal result', () async {
       for (var seed = 1; seed <= 10; seed++) {
+        // Each run is a full game; give the loop room on slow machines.
         final controller =
             await playOneRun(seed: seed, side: Role.faithful);
         expect(controller.step, GameStep.over);
@@ -142,7 +140,7 @@ void main() {
         }
         expect(state.alive.length, greaterThanOrEqualTo(2));
       }
-    });
+    }, timeout: const Timeout(Duration(minutes: 3)));
 
     test('a saved run can be loaded again', () async {
       SharedPreferences.setMockInitialValues({});

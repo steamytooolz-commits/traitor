@@ -41,14 +41,15 @@ class _TraitorAppState extends State<TraitorApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Traitor',
-      debugShowCheckedModeBanner: false,
-      theme: buildTheme(),
-      home: GameScope(
-        controller: _controller,
-        models: _models,
-        child: const HomeScreen(),
+    // The scope sits above MaterialApp so pushed routes can reach it too.
+    return GameScope(
+      controller: _controller,
+      models: _models,
+      child: MaterialApp(
+        title: 'Traitor',
+        debugShowCheckedModeBanner: false,
+        theme: buildTheme(),
+        home: const HomeScreen(),
       ),
     );
   }

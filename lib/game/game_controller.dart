@@ -476,6 +476,10 @@ class GameController extends ChangeNotifier {
     if (voter != null && target != null) {
       e.addSuspicion(voter.id, target.id, 0.12);
     }
+    if (revealedCount >= votes.length) {
+      await _resolveTable();
+      return;
+    }
     notifyListeners();
   }
 
@@ -612,6 +616,10 @@ class GameController extends ChangeNotifier {
     _log(LogKind.vote,
         '${voter?.firstName ?? '?'} votes for ${target?.firstName ?? '?'}. ${v.reason}',
         speaker: voter, targetId: v.targetId, reason: v.reason);
+    if (revealedCount >= votes.length) {
+      await _resolveTable();
+      return;
+    }
     notifyListeners();
   }
 

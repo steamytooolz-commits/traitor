@@ -289,7 +289,14 @@ class _TowerHeader extends StatelessWidget {
               const Icon(Icons.local_fire_department,
                   color: CastleColors.traitorRed, size: 20),
               const SizedBox(width: 8),
-              Text('THE TOWER ROOM', style: CastleText.label),
+              const Expanded(
+                child: Text(
+                  'THE TOWER ROOM',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: CastleText.label,
+                ),
+              ),
             ],
           ),
           const SizedBox(height: 8),

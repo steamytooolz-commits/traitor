@@ -242,12 +242,16 @@ class _IntroView extends StatelessWidget {
                     size: 20,
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    traitor ? 'YOU ARE A TRAITOR' : 'YOU ARE A FAITHFUL',
-                    style: CastleText.label.copyWith(
-                      color: traitor
-                          ? CastleColors.traitorRed
-                          : CastleColors.goldSoft,
+                  Expanded(
+                    child: Text(
+                      traitor ? 'YOU ARE A TRAITOR' : 'YOU ARE A FAITHFUL',
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: CastleText.label.copyWith(
+                        color: traitor
+                            ? CastleColors.traitorRed
+                            : CastleColors.goldSoft,
+                      ),
                     ),
                   ),
                 ],
@@ -372,12 +376,18 @@ class _MissionView extends StatelessWidget {
                       size: 20,
                     ),
                     const SizedBox(width: 8),
-                    Text(
-                      result.success ? 'The mission worked' : 'The mission failed',
-                      style: CastleText.label.copyWith(
-                        color: result.success
-                            ? CastleColors.goldSoft
-                            : CastleColors.traitorRed,
+                    Expanded(
+                      child: Text(
+                        result.success
+                            ? 'The mission worked'
+                            : 'The mission failed',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: CastleText.label.copyWith(
+                          color: result.success
+                              ? CastleColors.goldSoft
+                              : CastleColors.traitorRed,
+                        ),
                       ),
                     ),
                   ],
@@ -416,7 +426,14 @@ class _MissionView extends StatelessWidget {
                       const Icon(Icons.shield,
                           color: CastleColors.goldSoft, size: 20),
                       const SizedBox(width: 8),
-                      Text('YOU HAVE A SHIELD', style: CastleText.label),
+                      const Expanded(
+                        child: Text(
+                          'YOU HAVE A SHIELD',
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: CastleText.label,
+                        ),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 8),
